@@ -1,17 +1,16 @@
-import os
-from dotenv import load_dotenv
 from mongoengine import connect
 from mongoengine.connection import get_db
 from django.core.management.base import BaseCommand
 from quoteapp.models import Author, Tag, Quote
 from django.contrib.auth.models import User
+from django.conf import settings
 
-load_dotenv()
 
-MONGO_USER = os.environ.get('MONGO_USER')
-MONGO_PASSWORD = os.environ.get('MONGO_PASSWORD')
-DB_NAME = os.environ.get('DB_NAME')
-DOMAIN = os.environ.get('DOMAIN')
+
+MONGO_USER = settings.MONGO_USER
+MONGO_PASSWORD = settings.MONGO_PASSWORD
+DB_NAME = settings.DB_NAME
+DOMAIN = settings.DOMAIN
 
 connect(host=f"mongodb+srv://{MONGO_USER}:{MONGO_PASSWORD}@{DOMAIN}/{DB_NAME}?appName=Cluster0", ssl=True)
 
